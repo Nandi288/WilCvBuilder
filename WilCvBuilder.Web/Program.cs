@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using WilCvBuilder.Web.Data;
+using Microsoft.AspNetCore.Identity;
+using WilCvBuilder.Web.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +15,28 @@ var connectionString =
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(connectionString));
+
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+   {
+       //Password Policy
+       options.Password.RequiredLength = 10;
+       options.Password.RequireDigit = true;
+       options.Password.RequireUppercase = true;
+       options.Password.RequireLowercase = true;
+       options.Password.RequireNonAlphanumeric = true;
+
+       //  Email requirement
+       options.User.RequireUniqueEmail = true;
+
+
+       //Lockout if password is incorrect ( repeated wrong passwords)
+       options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+       options.Lockout.MaxFailedAccessAttempts = 5;
+       options.Lockout.AllowedForNewUsers = true;
+
+   })
+    .AddEntityFrameworkStores<AppDbContext>()
+    .AddDefaultTokenProviders();
 
 var app = builder.Build();
 
@@ -29,6 +53,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(
