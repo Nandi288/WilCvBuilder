@@ -58,5 +58,13 @@ public class AccountController : Controller
         return View(model);
 
     }
+
+    // Get method :  login
+    public IActionResult Login(string? returnUrl = null)
+    {
+        ViewData["ReturnUrl"] = returnUrl;
+        return View();
+    }
+
 }
 
