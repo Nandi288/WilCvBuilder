@@ -60,6 +60,7 @@ public class AccountController : Controller
     }
 
     // Get method :  login
+    [HttpGet]
     public IActionResult Login(string? returnUrl = null)
     {
         ViewData["ReturnUrl"] = returnUrl;
@@ -75,13 +76,11 @@ public class AccountController : Controller
 
         if (ModelState.IsValid)
         {
-            // This doesn't count login failures towards account lockout
-            // To enable password failures to trigger lockout, set lockoutOnFailure: true
             var result = await _signInManager.PasswordSignInAsync(
                 model.Email,
                 model.Password,
                 model.RememberMe,
-                lockoutOnFailure: false);
+                lockoutOnFailure: true);
 
             if (result.Succeeded)
             {
@@ -91,16 +90,9 @@ public class AccountController : Controller
                 }
                 return RedirectToAction("Index", "Home");
             }
-
-            if (result.IsLockedOut)
-            {
-                ModelState.AddModelError(string.Empty, "Account locked out.");
-                return View(model);
-            }
-
             ModelState.AddModelError(string.Empty, "Invalid login attempt.");
-        }
 
+        }
         return View(model);
     }
 
