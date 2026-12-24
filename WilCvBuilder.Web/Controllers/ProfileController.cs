@@ -37,4 +37,40 @@ public class ProfileController : Controller
 
         return View(model);
     }
+
+    //Post method : Edit
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(ProfileViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        var user = await _userManager.GetUserAsync(User);
+        if (user == null)
+        {
+            return Challenge();
+        }
+
+        user.FullName = model.FullName;
+        user.Institution = model.Institution;
+        user.Qualification = model.Qualification;
+        user.TargetRole = model.TargetRole;
+
+        var result = await _userManager.UpdateAsync(user);
+
+        if (result.Succeeded)
+        {
+            TempData["StatusMessage"] = "Profile updated.";
+            return RedirectToAction(nameof(Edit));
+        }
+        foreach (var error in result.Errors)
+        {
+            ModelState.AddModelError(string.Empty, error.Description);
+        }
+        return View(model);
+
+    }
 }

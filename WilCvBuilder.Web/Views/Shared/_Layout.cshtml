@@ -30,6 +30,9 @@
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Profile" asp-action="Edit">Edit profile</a>
+                            </li>
+                            <li class="nav-item">
                                 <span class="nav-link text-dark">Hello, @User.Identity.Name</span>
                             </li>
                             <li class="nav-item">
