@@ -11,6 +11,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
     {
 
     }
+    public DbSet<Project> Projects { get; set; }
 
 
 
