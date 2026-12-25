@@ -23,6 +23,12 @@ public class ApplicationUser : IdentityUser
     [PersonalData]
     public string TargetRole { get; set; } = string.Empty;
 
+    [MaxLength(40)]
+    [RegularExpression(@"^[a-z0-9-]+$", ErrorMessage = "Slug can only contain lowercase letters, digits, and hyphens.")]
+    public string? Slug { get; set; }
+
+    public bool IsPublic { get; set; } = false;
+
 
 
 }
