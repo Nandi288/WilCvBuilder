@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using WilCvBuilder.Web.Data;
 using Microsoft.AspNetCore.Identity;
 using WilCvBuilder.Web.Models;
+using WilCvBuilder.Web.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +16,14 @@ var connectionString =
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(connectionString));
+
+builder.Services.AddHttpClient<IGitHubService, GitHubService>(client =>
+{
+    client.BaseAddress = new Uri("https://api.github.com/");
+    client.Timeout = TimeSpan.FromSeconds(10);
+    client.DefaultRequestHeaders.Add("User-Agent", "WilCvBuilder");
+    client.DefaultRequestHeaders.Add("Accept", "application/vnd.github+json");
+});
 
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
    {
