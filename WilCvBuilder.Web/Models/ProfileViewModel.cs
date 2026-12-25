@@ -19,6 +19,11 @@ public class ProfileViewModel
     [MaxLength(50)]
     public string TargetRole { get; set; } = string.Empty;
 
+    [Phone]
+    [MaxLength(20)]
+    [Display(Name = "Phone number")]
+    public string? PhoneNumber { get; set; }
+
     [MaxLength(40)]
     [RegularExpression(@"^[a-z0-9-]*$", ErrorMessage = "Use only lowercase letters, digits, and hyphens.")]
     [Display(Name = "Portfolio URL Slug")]

@@ -28,6 +28,11 @@
         <span asp-validation-for="TargetRole" class="text-danger"></span>
     </div>
     <div class="form-group">
+        <label asp-for="PhoneNumber"></label>
+        <input asp-for="PhoneNumber" class="form-control" autocomplete="tel" />
+        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+    </div>
+    <div class="form-group">
         <label asp-for="Slug"></label>
         <input asp-for="Slug" class="form-control" />
         <span asp-validation-for="Slug" class="text-danger"></span>

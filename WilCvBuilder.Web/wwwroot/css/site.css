@@ -24,3 +24,11 @@ body {
 .form-group{
   margin-bottom: 1rem;
 }
+
+@media print {
+  .navbar,
+  footer,
+  .cv-print-button {
+    display: none !important;
+  }
+}

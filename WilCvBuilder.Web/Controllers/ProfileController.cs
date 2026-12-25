@@ -34,6 +34,7 @@ public class ProfileController : Controller
             Institution = user.Institution,
             Qualification = user.Qualification,
             TargetRole = user.TargetRole,
+            PhoneNumber = user.PhoneNumber,
             Slug = user.Slug,
             IsPublic = user.IsPublic
         };
@@ -79,6 +80,7 @@ public class ProfileController : Controller
         user.Institution = model.Institution;
         user.Qualification = model.Qualification;
         user.TargetRole = model.TargetRole;
+        user.PhoneNumber = string.IsNullOrWhiteSpace(model.PhoneNumber) ? null : model.PhoneNumber.Trim();
         user.Slug = string.IsNullOrEmpty(slug) ? null : slug;
         user.IsPublic = model.IsPublic;
 
