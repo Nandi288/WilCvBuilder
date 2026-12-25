@@ -1,10 +1,11 @@
 using System.Net.Http.Json;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using WilCvBuilder.Web.Models;
 
 namespace WilCvBuilder.Web.Services;
 
-public class GitHubService(HttpClient httpClient) : IGitHubService
+public class GitHubService(HttpClient httpClient, ILogger<GitHubService> logger) : IGitHubService
 {
 
     private static readonly Regex UsernameRegex = new(
@@ -34,16 +35,19 @@ public class GitHubService(HttpClient httpClient) : IGitHubService
         {
             return await httpClient.GetFromJsonAsync<List<GitHubRepoDto>>(requestUri);
         }
-        catch (HttpRequestException)
+        catch (HttpRequestException ex)
         {
+            logger.LogWarning(ex, "GitHub API HTTP request failed.");
             return null;
         }
-        catch (TaskCanceledException)
+        catch (TaskCanceledException ex)
         {
+            logger.LogWarning(ex, "GitHub API request timed out.");
             return null;
         }
-        catch
+        catch (JsonException ex)
         {
+            logger.LogWarning(ex, "Failed to deserialize GitHub API response.");
             return null;
         }
     }
