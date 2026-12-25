@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using WilCvBuilder.Web.Models;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
 
 
 namespace WilCvBuilder.Web.Controllers;
@@ -32,13 +33,15 @@ public class ProfileController : Controller
             FullName = user.FullName,
             Institution = user.Institution,
             Qualification = user.Qualification,
-            TargetRole = user.TargetRole
+            TargetRole = user.TargetRole,
+            Slug = user.Slug,
+            IsPublic = user.IsPublic
         };
 
         return View(model);
     }
 
-    //Post method : Edit
+    // Post method : Edit
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(ProfileViewModel model)
@@ -54,10 +57,30 @@ public class ProfileController : Controller
             return Challenge();
         }
 
+        var slug = model.Slug?.Trim().ToLowerInvariant();   // normalise first
+
+        if (model.IsPublic && string.IsNullOrEmpty(slug))
+        {
+            ModelState.AddModelError(nameof(model.Slug), "A public portfolio needs a slug.");
+        }
+
+        if (!string.IsNullOrEmpty(slug) &&
+            await _userManager.Users.AnyAsync(u => u.Slug == slug && u.Id != user.Id))
+        {
+            ModelState.AddModelError(nameof(model.Slug), "That slug is already taken.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
         user.FullName = model.FullName;
         user.Institution = model.Institution;
         user.Qualification = model.Qualification;
         user.TargetRole = model.TargetRole;
+        user.Slug = string.IsNullOrEmpty(slug) ? null : slug;
+        user.IsPublic = model.IsPublic;
 
         var result = await _userManager.UpdateAsync(user);
 
@@ -66,11 +89,12 @@ public class ProfileController : Controller
             TempData["StatusMessage"] = "Profile updated.";
             return RedirectToAction(nameof(Edit));
         }
+
         foreach (var error in result.Errors)
         {
             ModelState.AddModelError(string.Empty, error.Description);
         }
-        return View(model);
 
+        return View(model);
     }
 }

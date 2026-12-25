@@ -1,0 +1,52 @@
+@model PortfolioViewModel
+
+@{
+    ViewData["Title"] = Model.FullName + "'s Portfolio";
+}
+
+<header class="mb-4">
+    <h1>@Model.FullName</h1>
+    <p class="lead">@Model.TargetRole</p>
+    @if (!string.IsNullOrWhiteSpace(Model.Institution))
+    {
+        <p>@Model.Institution</p>
+    }
+    @if (!string.IsNullOrWhiteSpace(Model.Qualification))
+    {
+        <p>@Model.Qualification</p>
+    }
+</header>
+
+<section>
+    <h2 class="mb-3">Projects</h2>
+    @if (Model.Projects.Count == 0)
+    {
+        <p class="text-muted">No projects to display yet.</p>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var project in Model.Projects)
+            {
+                <div class="col-md-6">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title h5">@project.Title</h3>
+                            <p class="card-text">@project.Description</p>
+                            <p><strong>Tech stack:</strong> @project.TechStack</p>
+                            <p><strong>Role:</strong> @project.RoleName</p>
+                            @if (!string.IsNullOrWhiteSpace(project.GitHubUrl))
+                            {
+                                <a href="@project.GitHubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(project.LiveDemoUrl))
+                            {
+                                <a href="@project.LiveDemoUrl" target="_blank" rel="noopener noreferrer">Live demo</a>
+                            }
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    }
+</section>

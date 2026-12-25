@@ -19,4 +19,12 @@ public class ProfileViewModel
     [MaxLength(50)]
     public string TargetRole { get; set; } = string.Empty;
 
+    [MaxLength(40)]
+    [RegularExpression(@"^[a-z0-9-]*$", ErrorMessage = "Use only lowercase letters, digits, and hyphens.")]
+    [Display(Name = "Portfolio URL Slug")]
+    public string? Slug { get; set; }
+
+    [Display(Name = "Make my portfolio public")]
+    public bool IsPublic { get; set; }
+
 }
