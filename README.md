@@ -1,26 +1,52 @@
-# WilCvBuilder.Web
+# WilCvBuilder
 
-I’m building this web app to help ICT diploma graduates turn their school projects and GitHub repositories into clean, ready-to-send CVs and simple public portfolio pages without having to format everything from scratch.
+I’m building this web app to help ICT diploma graduates turn their school projects and GitHub repositories into clean, ready-to-send CVs and simple public portfolio pages without having to format everything from scratch. WilCvBuilder is for South African Work Integrated Learning (WIL) students and graduates.
 
-**Status:** Still in progress — the core parts are working, and I’m still cleaning things up and adding features.
+## Features
+- Register, log in, and log out with ASP.NET Core Identity. Accounts lock after 5 failed login attempts.
+- Manage your name, institution, qualification, target role, and phone number.
+- Create, view, update, and delete projects. Each user only sees their own projects.
+- Import projects from public GitHub repositories by username.
+- Share a public portfolio at `/p/{slug}`. Portfolios are private by default, supporting POPIA.
+- View an ATS-friendly, one-column CV at `/cv` and print it to PDF from the browser.
+- Get projects from `GET /api/projects`. Login is required; logged-out requests return 401.
+- Use the React project filter widget at `/Projects/Widget`.
 
-## What’s built so far
-- **Accounts & login:** Users can register, log in, and only see or edit their own projects.
-- **Projects:** You can add, edit, and delete your projects.
-- **GitHub import:** You can enter a GitHub username to pull in public repos and choose which ones to import.
-- **Profiles:** Basic profile editing with a custom link slug and an option to make your portfolio public or private.
-- **CV page:** A `/cv` page that puts your saved details into a simple, printable layout.
+## Tech stack
+ASP.NET Core MVC (.NET 8), EF Core 8, SQL Server LocalDB, ASP.NET Core Identity, GitHub REST API, React with Vite, and Bootstrap.
 
-## What I’m still working on
-- Fixing a few layout and data-mapping details on the printable CV page
-- Testing edge cases and cleaning up error handling
-- Getting it deployed so people can try it online
+## Security notes
+- POST requests use anti-forgery tokens.
+- The logged-in user's identity comes from the login cookie, preventing access to another user's projects.
+- View models and DTOs separate application data from database entities.
+- EF Core uses parameterised queries.
+- Secrets are stored in User Secrets.
+- Public pages show only minimum data.
 
-## Built with
-C#, ASP.NET Core MVC (.NET 8), SQL Server, Entity Framework Core, HTML/CSS/JavaScript, and the GitHub API.
+## Getting started
+Run these commands from the repository root:
 
-## How to run it locally
-1. Clone this repo:
-   ```bash
-   git clone [https://github.com/](https://github.com/)Nandi288/WilCvBuilder.Web.git
-   cd WilCvBuilder.Web
+```powershell
+git clone https://github.com/Nandi288/WilCvBuilder.git
+cd WilCvBuilder\WilCvBuilder.Web
+dotnet user-secrets init
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<your LocalDB connection string>"
+dotnet ef database update
+cd ClientApp
+npm install
+npm run build
+cd ..
+dotnet run
+```
+
+Then open http://localhost:5154.
+
+## Screenshots
+Screenshots coming soon, see the docs folder.
+
+## Roadmap
+Planned for later, not built yet:
+- Paid plans
+- Multiple CV templates
+- AI bullet-point polisher
+- QR code on the CV
