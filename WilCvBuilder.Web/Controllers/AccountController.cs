@@ -88,7 +88,7 @@ public class AccountController : Controller
                 {
                     return Redirect(returnUrl);
                 }
-                return RedirectToAction("Index", "Home");
+                return RedirectToAction("Index", "Projects");
             }
             ModelState.AddModelError(string.Empty, "Invalid login attempt.");
 

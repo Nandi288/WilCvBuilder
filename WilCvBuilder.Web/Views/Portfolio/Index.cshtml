@@ -4,7 +4,7 @@
     ViewData["Title"] = Model.FullName + "'s Portfolio";
 }
 
-<header class="mb-4">
+<header class="portfolio-header mb-4">
     <h1>@Model.FullName</h1>
     <p class="lead">@Model.TargetRole</p>
     @if (!string.IsNullOrWhiteSpace(Model.Institution))
@@ -28,8 +28,8 @@
         <div class="row g-3">
             @foreach (var project in Model.Projects)
             {
-                <div class="col-md-6">
-                    <article class="card h-100">
+                <div class="col-md-6 col-lg-4">
+                    <article class="card h-100 portfolio-card">
                         <div class="card-body">
                             <h3 class="card-title h5">@project.Title</h3>
                             <p class="card-text">@project.Description</p>
