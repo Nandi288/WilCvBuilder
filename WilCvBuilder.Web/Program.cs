@@ -47,6 +47,29 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     .AddEntityFrameworkStores<AppDbContext>()
     .AddDefaultTokenProviders();
 
+builder.Services.ConfigureApplicationCookie(options =>
+{
+options.LoginPath = "/Account/Login";   // keep the normal pages working
+
+options.Events.OnRedirectToLogin = context =>
+{
+    if (context.Request.Path.StartsWithSegments("/api"))
+        context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+    else
+        context.Response.Redirect(context.RedirectUri);
+    return Task.CompletedTask;
+};
+
+options.Events.OnRedirectToAccessDenied = context =>
+{
+    if (context.Request.Path.StartsWithSegments("/api"))
+        context.Response.StatusCode = StatusCodes.Status403Forbidden;
+    else
+        context.Response.Redirect(context.RedirectUri);
+    return Task.CompletedTask;
+};
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
