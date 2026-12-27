@@ -272,6 +272,9 @@ public class ProjectsController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [HttpGet]
+    public IActionResult Widget() => View();
+
 
 }
 

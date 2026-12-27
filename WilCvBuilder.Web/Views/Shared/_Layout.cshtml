@@ -47,6 +47,10 @@
                                 <span class="nav-link text-dark">Hello, @User.Identity.Name</span>
                             </li>
                             <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Projects"
+                                   asp-action="Widget">Project Filter</a>
+                            </li>
+                            <li class="nav-item">
                                 <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
                                     <button type="submit" class="btn btn-link nav-link text-dark">Log out</button>
                                 </form>
