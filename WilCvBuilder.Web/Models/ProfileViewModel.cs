@@ -15,6 +15,23 @@ public class ProfileViewModel
     [MaxLength(100)]
     public string? Qualification { get; set; }
 
+    [MaxLength(600)]
+    public string? Summary { get; set; }
+
+    [MaxLength(100)]
+    public string? Location { get; set; }
+
+    [Url]
+    [MaxLength(200)]
+    [RegularExpression(@"^https://www\.linkedin\.com/.*$", ErrorMessage = "Enter a LinkedIn URL starting with https://www.linkedin.com/.")]
+    public string? LinkedInUrl { get; set; }
+
+    [Range(1990, 2100)]
+    public int? GraduationYear { get; set; }
+
+    [MaxLength(500)]
+    public string? Skills { get; set; }
+
     [Required]
     [MaxLength(50)]
     public string TargetRole { get; set; } = string.Empty;

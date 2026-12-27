@@ -33,6 +33,11 @@ public class ProfileController : Controller
             FullName = user.FullName,
             Institution = user.Institution,
             Qualification = user.Qualification,
+            Summary = user.Summary,
+            Location = user.Location,
+            LinkedInUrl = user.LinkedInUrl,
+            GraduationYear = user.GraduationYear,
+            Skills = user.Skills,
             TargetRole = user.TargetRole,
             PhoneNumber = user.PhoneNumber,
             Slug = user.Slug,
@@ -77,8 +82,13 @@ public class ProfileController : Controller
         }
 
         user.FullName = model.FullName;
-        user.Institution = model.Institution;
-        user.Qualification = model.Qualification;
+        user.Institution = string.IsNullOrWhiteSpace(model.Institution) ? null : model.Institution.Trim();
+        user.Qualification = string.IsNullOrWhiteSpace(model.Qualification) ? null : model.Qualification.Trim();
+        user.Summary = string.IsNullOrWhiteSpace(model.Summary) ? null : model.Summary.Trim();
+        user.Location = string.IsNullOrWhiteSpace(model.Location) ? null : model.Location.Trim();
+        user.LinkedInUrl = string.IsNullOrWhiteSpace(model.LinkedInUrl) ? null : model.LinkedInUrl.Trim();
+        user.GraduationYear = model.GraduationYear;
+        user.Skills = string.IsNullOrWhiteSpace(model.Skills) ? null : model.Skills.Trim();
         user.TargetRole = model.TargetRole;
         user.PhoneNumber = string.IsNullOrWhiteSpace(model.PhoneNumber) ? null : model.PhoneNumber.Trim();
         user.Slug = string.IsNullOrEmpty(slug) ? null : slug;

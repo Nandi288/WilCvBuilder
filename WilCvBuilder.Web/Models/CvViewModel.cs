@@ -6,8 +6,13 @@ public class CvViewModel
     public string Email { get; set; } = string.Empty;
     public string? PhoneNumber { get; set; }
     public string TargetRole { get; set; } = string.Empty;
+    public string? Summary { get; set; }
+    public string? Location { get; set; }
+    public string? LinkedInUrl { get; set; }
+    public int? GraduationYear { get; set; }
     public string? Institution { get; set; }
     public string? Qualification { get; set; }
+    public List<string> SkillList { get; set; } = new();
     public List<CvProjectItem> Projects { get; set; } = new();
 }
 

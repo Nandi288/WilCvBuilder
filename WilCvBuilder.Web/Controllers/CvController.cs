@@ -50,8 +50,18 @@ public class CvController : Controller
             Email = user.Email ?? string.Empty,
             PhoneNumber = user.PhoneNumber,
             TargetRole = user.TargetRole ?? string.Empty,
+            Summary = user.Summary,
+            Location = user.Location,
+            LinkedInUrl = user.LinkedInUrl,
+            GraduationYear = user.GraduationYear,
             Institution = user.Institution,
             Qualification = user.Qualification,
+            SkillList = (user.Skills ?? string.Empty)
+                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Where(skill => !string.IsNullOrWhiteSpace(skill))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .Take(30)
+                .ToList(),
             Projects = projects
         };
 

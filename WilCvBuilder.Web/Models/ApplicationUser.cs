@@ -18,6 +18,25 @@ public class ApplicationUser : IdentityUser
     [PersonalData]
     public string? Qualification { get; set; }
 
+    [MaxLength(600)]
+    [PersonalData]
+    public string? Summary { get; set; }
+
+    [MaxLength(100)]
+    [PersonalData]
+    public string? Location { get; set; }
+
+    [MaxLength(200)]
+    [PersonalData]
+    public string? LinkedInUrl { get; set; }
+
+    [PersonalData]
+    public int? GraduationYear { get; set; }
+
+    [MaxLength(500)]
+    [PersonalData]
+    public string? Skills { get; set; }
+
     [Required]
     [MaxLength(50)]
     [PersonalData]
