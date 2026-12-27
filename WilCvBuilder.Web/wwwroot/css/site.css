@@ -151,3 +151,32 @@ body {
   }
   .cv h2 { color: #000; border-bottom-color: #000; }
 }
+
+.btn-primary {
+  background-color: var(--brand);
+  border-color: var(--brand);
+}
+
+.btn-primary:hover,
+.btn-primary:active,
+.btn-primary.active {
+  background-color: var(--brand-dark);
+  border-color: var(--brand-dark);
+}
+
+.btn-primary:focus {
+  background-color: var(--brand-dark);
+  border-color: var(--brand-dark);
+  box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.4);
+}
+
+.btn-primary:disabled {
+  background-color: var(--brand);
+  border-color: var(--brand);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.2);
+}
