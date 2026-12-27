@@ -1,3 +1,22 @@
+:root {
+  --brand: #0f766e;        /* teal accent */
+  --brand-dark: #115e59;   /* darker teal for hover */
+  --text: #1f2937;         /* charcoal */
+  --muted: #6b7280;        /* secondary text */
+  --border: #e5e7eb;       /* thin lines */
+  --page-bg: #f8fafc;      /* light page background */
+  --card-bg: #ffffff;
+}
+
+body {
+  color: var(--text);
+  background: var(--page-bg);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+a { color: var(--brand); }
+a:hover { color: var(--brand-dark); }
+
 html {
   font-size: 14px;
 }
@@ -31,4 +50,24 @@ body {
   .cv-print-button {
     display: none !important;
   }
+}
+
+.navbar {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar-brand {
+  color: var(--brand-dark);
+  font-weight: 600;
+}
+
+/* .text-dark uses !important, so we must too */
+.navbar .nav-link {
+  color: var(--text) !important;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+  color: var(--brand) !important;
 }
