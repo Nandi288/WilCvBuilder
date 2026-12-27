@@ -8,72 +8,74 @@
 
 <button type="button" class="cv-print-button" data-print-cv>Print / Save as PDF</button>
 
-<h1>@Model.FullName</h1>
-<p>@Model.TargetRole</p>
-<p>@string.Join(" | ", contactItems)</p>
+<article class="cv">
+    <h1>@Model.FullName</h1>
+    <p>@Model.TargetRole</p>
+    <p>@string.Join(" | ", contactItems)</p>
 
-@if (!string.IsNullOrWhiteSpace(Model.Summary))
-{
-    <section>
-        <h2>Summary</h2>
-        <p>@Model.Summary</p>
-    </section>
-}
+    @if (!string.IsNullOrWhiteSpace(Model.Summary))
+    {
+        <section>
+            <h2>Summary</h2>
+            <p>@Model.Summary</p>
+        </section>
+    }
 
-@if (!string.IsNullOrWhiteSpace(Model.Qualification)
-    || !string.IsNullOrWhiteSpace(Model.Institution)
-    || Model.GraduationYear.HasValue)
-{
-    <section>
-        <h2>Education</h2>
-        @if (!string.IsNullOrWhiteSpace(Model.Qualification))
-        {
-            <p>@Model.Qualification</p>
-        }
-        @if (!string.IsNullOrWhiteSpace(Model.Institution))
-        {
-            <p>@Model.Institution</p>
-        }
-        @if (Model.GraduationYear.HasValue)
-        {
-            <p>@Model.GraduationYear</p>
-        }
-    </section>
-}
-
-@if (Model.SkillList.Any())
-{
-    <section>
-        <h2>Skills</h2>
-        <ul>
-            @foreach (var skill in Model.SkillList)
+    @if (!string.IsNullOrWhiteSpace(Model.Qualification)
+        || !string.IsNullOrWhiteSpace(Model.Institution)
+        || Model.GraduationYear.HasValue)
+    {
+        <section>
+            <h2>Education</h2>
+            @if (!string.IsNullOrWhiteSpace(Model.Qualification))
             {
-                <li>@skill</li>
+                <p>@Model.Qualification</p>
             }
-        </ul>
-    </section>
-}
-
-@if (Model.Projects.Any())
-{
-    <section>
-        <h2>Projects</h2>
-        <ul>
-            @foreach (var project in Model.Projects)
+            @if (!string.IsNullOrWhiteSpace(Model.Institution))
             {
-                <li>
-                    <h3>@project.Title</h3>
-                    <p>@project.RoleName | @project.TechStack</p>
-                    <p>@project.Description</p>
-                    @if (!string.IsNullOrWhiteSpace(project.GitHubUrl))
-                    {
-                        <p>@project.GitHubUrl</p>
-                    }
-                </li>
+                <p>@Model.Institution</p>
             }
-        </ul>
-    </section>
-}
+            @if (Model.GraduationYear.HasValue)
+            {
+                <p>@Model.GraduationYear</p>
+            }
+        </section>
+    }
+
+    @if (Model.SkillList.Any())
+    {
+        <section>
+            <h2>Skills</h2>
+            <ul>
+                @foreach (var skill in Model.SkillList)
+                {
+                    <li>@skill</li>
+                }
+            </ul>
+        </section>
+    }
+
+    @if (Model.Projects.Any())
+    {
+        <section>
+            <h2>Projects</h2>
+            <ul>
+                @foreach (var project in Model.Projects)
+                {
+                    <li>
+                        <h3>@project.Title</h3>
+                        <p>@project.RoleName | @project.TechStack</p>
+                        <p>@project.Description</p>
+                        @if (!string.IsNullOrWhiteSpace(project.GitHubUrl))
+                        {
+                            <p>@project.GitHubUrl</p>
+                        }
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+</article>
 
 @section Scripts {
     <script src="~/js/cv-print.js" asp-append-version="true"></script>
