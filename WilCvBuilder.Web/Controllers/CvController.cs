@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WilCvBuilder.Web.Data;
 using WilCvBuilder.Web.Models;
+using WilCvBuilder.Web.Services;
 
 namespace WilCvBuilder.Web.Controllers;
 
@@ -59,12 +60,7 @@ public class CvController : Controller
             GraduationYear = user.GraduationYear,
             Institution = user.Institution,
             Qualification = user.Qualification,
-            SkillList = (user.Skills ?? string.Empty)
-                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                .Where(skill => !string.IsNullOrWhiteSpace(skill))
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-                .Take(30)
-                .ToList(),
+            SkillList = SkillParser.Parse(user.Skills),
             Projects = projects
         };
 
