@@ -76,6 +76,14 @@
             </ul>
         </section>
     }
+
+    @if (!string.IsNullOrEmpty(Model.QrSvg))
+    {
+        <figure class="cv-qr">
+            @Html.Raw(Model.QrSvg)
+            <figcaption>Scan to view my portfolio</figcaption>
+        </figure>
+    }
 </article>
 
 @section Scripts {

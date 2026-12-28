@@ -10,6 +10,7 @@ public class CvViewModel
     public string? Location { get; set; }
     public string? LinkedInUrl { get; set; }
     public string? PortfolioUrl { get; set; }
+    public string? QrSvg { get; set; }
     public int? GraduationYear { get; set; }
     public string? Institution { get; set; }
     public string? Qualification { get; set; }

@@ -343,6 +343,26 @@ body {
   font-size: 0.9rem;
 }
 
+.cv-qr {
+  display: block;
+  width: 96px;
+  margin: 1.5rem 0 0 auto;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.cv-qr svg {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 0.35rem;
+}
+
+.cv-qr figcaption {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
 @media print {
   body { background: #fff; }
   .cv {
@@ -350,6 +370,7 @@ body {
     border: 0; border-radius: 0; box-shadow: none; background: none;
   }
   .cv h2 { color: #000; border-bottom-color: #000; }
+  .cv-qr { display: block !important; }
 }
 
 .btn-primary {

@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using QRCoder;
 using WilCvBuilder.Web.Data;
 using WilCvBuilder.Web.Models;
 using WilCvBuilder.Web.Services;
@@ -63,6 +64,14 @@ public class CvController : Controller
             SkillList = SkillParser.Parse(user.Skills),
             Projects = projects
         };
+
+        if (!string.IsNullOrEmpty(model.PortfolioUrl))
+        {
+            using var qrGenerator = new QRCodeGenerator();
+            using var qrCodeData = qrGenerator.CreateQrCode(model.PortfolioUrl, QRCodeGenerator.ECCLevel.Q);
+            var svgQRCode = new SvgQRCode(qrCodeData);
+            model.QrSvg = svgQRCode.GetGraphic(5);
+        }
 
         return View(model);
     }
