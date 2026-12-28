@@ -4,9 +4,12 @@
     ViewData["Title"] = "Projects";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
+<div class="projects-header">
     <h1>Projects</h1>
-    <a asp-action="Create" class="btn btn-primary">New project</a>
+    <div class="projects-header-actions">
+        <a asp-action="Import" class="btn btn-outline-primary">Import from GitHub</a>
+        <a asp-action="Create" class="btn btn-primary">New project</a>
+    </div>
 </div>
 
 @if (!Model.Any())
@@ -15,46 +18,31 @@
 }
 else
 {
-    <div class="table-responsive">
-        <table class="table table-striped align-middle">
-            <thead>
-                <tr>
-                    <th scope="col">Title</th>
-                    <th scope="col">Tech Stack</th>
-                    <th scope="col">Role</th>
-                    <th scope="col">GitHub</th>
-                    <th scope="col">Live Demo</th>
-                    <th scope="col">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var project in Model)
-                {
-                    <tr>
-                        <td>@project.Title</td>
-                        <td>@project.TechStack</td>
-                        <td>@project.RoleName</td>
-                        <td>
-                            @if (!string.IsNullOrWhiteSpace(project.GitHubUrl))
-                            {
-                                <a href="@project.GitHubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
-                            }
-                        </td>
-                        <td>
-                            @if (!string.IsNullOrWhiteSpace(project.LiveDemoUrl))
-                            {
-                                <a href="@project.LiveDemoUrl" target="_blank" rel="noopener noreferrer">Live demo</a>
-                            }
-                        </td>
-                        <td>
-                            <a asp-action="Edit" asp-route-id="@project.Id" class="btn btn-sm btn-outline-primary">Edit</a>
-                            <form method="post" asp-action="Delete" asp-route-id="@project.Id" class="d-inline">
-                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
-                            </form>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+    <div class="projects-grid">
+        @foreach (var project in Model)
+        {
+            <article class="project-card">
+                <div class="project-card-actions">
+                    <a asp-action="Edit" asp-route-id="@project.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                    <form method="post" asp-action="Delete" asp-route-id="@project.Id" class="d-inline"
+                          data-confirm="Delete this project? This cannot be undone.">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                </div>
+                <h2>@project.Title</h2>
+                <p class="project-meta">@project.RoleName <span aria-hidden="true">•</span> @project.TechStack</p>
+                <p class="project-description">@project.Description</p>
+                <div class="project-links">
+                    @if (!string.IsNullOrWhiteSpace(project.GitHubUrl))
+                    {
+                        <a href="@project.GitHubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(project.LiveDemoUrl))
+                    {
+                        <a href="@project.LiveDemoUrl" target="_blank" rel="noopener noreferrer">Live demo</a>
+                    }
+                </div>
+            </article>
+        }
     </div>
 }

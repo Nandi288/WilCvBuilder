@@ -142,6 +142,96 @@ body {
   font-weight: 600;
 }
 
+.navbar .nav-link {
+  border-bottom: 2px solid transparent;
+}
+
+.navbar .nav-link.active {
+  color: var(--brand) !important;
+  border-bottom-color: var(--brand);
+}
+
+.navbar .nav-link.btn-primary {
+  border: 1px solid var(--brand);
+}
+
+.status-banner {
+  margin-bottom: 1rem;
+  padding: 0.875rem 1rem;
+  color: var(--brand-dark);
+  background: rgba(var(--brand-rgb), 0.08);
+  border: 1px solid rgba(var(--brand-rgb), 0.25);
+  border-radius: 12px;
+}
+
+.projects-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.projects-header h1 {
+  margin: 0;
+}
+
+.projects-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1rem;
+}
+
+.project-card {
+  position: relative;
+  padding: 1.5rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+}
+
+.project-card h2 {
+  margin: 0 8rem 0.4rem 0;
+  font-size: 1.35rem;
+}
+
+.project-card-actions {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.project-meta {
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+}
+
+.project-description {
+  margin-bottom: 1rem;
+}
+
+.project-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.project-links a {
+  text-decoration: none;
+}
+
+.project-links a:hover {
+  text-decoration: underline;
+}
+
 /* .text-dark uses !important, so we must too */
 .navbar .nav-link {
   color: var(--text) !important;
@@ -150,6 +240,13 @@ body {
 .navbar .nav-link:hover,
 .navbar .nav-link:focus {
   color: var(--brand) !important;
+}
+
+@media (max-width: 575.98px) {
+  .projects-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
 
 /* ---- CV page ---- */
@@ -253,6 +350,23 @@ body {
 .btn-primary:disabled {
   background-color: var(--brand);
   border-color: var(--brand);
+}
+
+.btn-outline-primary {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus,
+.btn-outline-primary:active {
+  color: #fff;
+  background-color: var(--brand);
+  border-color: var(--brand);
+}
+
+.btn-outline-primary:focus {
+  box-shadow: 0 0 0 0.2rem rgba(var(--brand-rgb), 0.3);
 }
 
 .form-control:focus,
