@@ -4,43 +4,47 @@
     ViewData["Title"] = "Login";
 }
 
-<h1>Log in</h1>
+<div class="auth-card">
+    <h1>Log in to your account</h1>
 
-<form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <p class="auth-intro">Welcome back. Don't have an account yet? <a asp-controller="Account" asp-action="Register">Register here</a></p>
 
-    <div class="form-group">
-        <label asp-for="Email"></label>
-        <input asp-for="Email" class="form-control" autocomplete="username" />
-        <span asp-validation-for="Email" class="text-danger"></span>
-    </div>
+    <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-    <div class="form-group">
-        <label asp-for="Password"></label>
-        <div class="input-group">
-            <input asp-for="Password" class="form-control" autocomplete="current-password" />
-            <button type="button" class="btn btn-outline-secondary" aria-label="Show password" aria-pressed="false"
-                    data-toggle-password="Password">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                     aria-hidden="true">
-                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" />
-                    <circle cx="12" cy="12" r="3" />
-                </svg>
-            </button>
+        <div class="form-group">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" class="form-control" autocomplete="username" />
+            <span asp-validation-for="Email" class="text-danger"></span>
         </div>
-        <span asp-validation-for="Password" class="text-danger"></span>
-    </div>
 
-    <div class="form-check">
-        <label asp-for="RememberMe" class="form-check-label"></label>
-        <input asp-for="RememberMe" class="form-check-input" />
-    </div>
+        <div class="form-group">
+            <label asp-for="Password"></label>
+            <div class="input-group">
+                <input asp-for="Password" class="form-control" autocomplete="current-password" />
+                <button type="button" class="btn btn-outline-secondary" aria-label="Show password" aria-pressed="false"
+                        data-toggle-password="Password">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </button>
+            </div>
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
 
-    <button type="submit" class="btn btn-primary">Log in</button>
-</form>
+        <div class="form-check">
+            <label asp-for="RememberMe" class="form-check-label"></label>
+            <input asp-for="RememberMe" class="form-check-input" />
+        </div>
 
-<p>Don't have an account? <a asp-controller="Account" asp-action="Register">Register</a></p>
+        <button type="submit" class="btn btn-primary">Log in</button>
+    </form>
+
+    <p class="auth-footnote">Secure authentication. Repeated failed attempts temporarily lock the account for safety.</p>
+</div>
 
 <script src="~/js/password-toggle.js" asp-append-version="true"></script>
 
