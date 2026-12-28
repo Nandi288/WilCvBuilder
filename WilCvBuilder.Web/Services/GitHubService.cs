@@ -5,7 +5,7 @@ using WilCvBuilder.Web.Models;
 
 namespace WilCvBuilder.Web.Services;
 
-public class GitHubService(HttpClient httpClient, ILogger<GitHubService> logger) : IGitHubService
+public class GitHubService(HttpClient httpClient, ILogger<GitHubService> _logger) : IGitHubService
 {
 
     private static readonly Regex UsernameRegex = new(
@@ -37,17 +37,17 @@ public class GitHubService(HttpClient httpClient, ILogger<GitHubService> logger)
         }
         catch (HttpRequestException ex)
         {
-            logger.LogWarning(ex, "GitHub API HTTP request failed.");
+            _logger.LogWarning(ex, "GitHub API HTTP request failed for user {Username}.", username);
             return null;
         }
         catch (TaskCanceledException ex)
         {
-            logger.LogWarning(ex, "GitHub API request timed out.");
+            _logger.LogWarning(ex, "GitHub API request timed out for user {Username}.", username);
             return null;
         }
         catch (JsonException ex)
         {
-            logger.LogWarning(ex, "Failed to deserialize GitHub API response.");
+            _logger.LogWarning(ex, "Failed to deserialize GitHub API response for user {Username}.", username);
             return null;
         }
     }
