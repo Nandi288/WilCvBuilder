@@ -1,4 +1,5 @@
-﻿using WilCvBuilder.Web.Services;
+﻿
+using WilCvBuilder.Web.Services;
 
 namespace WilCvBuilder.Tests;
 
@@ -28,5 +29,28 @@ public class SkillParserTests
 
         //Assert
         Assert.Equal(2, result.Count);
+    }
+
+    [Fact]
+    public void Parse_ReturnsEmptyListForNull()
+    {
+        //Act
+        var result = SkillParser.Parse(null);
+
+        //Assert
+        Assert.Empty(result);
+    }
+
+    [Fact]
+    public void Parse_CapsAtThirtyEntries()
+    {
+        //Arrange
+        var fortySkills = string.Join(",", Enumerable.Range(1, 40).Select(i => "Skill" + i));
+
+        //Act
+        var result = SkillParser.Parse(fortySkills);
+
+        //Assert
+        Assert.Equal(30, result.Count);
     }
 }
