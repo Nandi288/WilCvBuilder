@@ -2,7 +2,7 @@
 
 @{
     ViewData["Title"] = "CV - " + Model.FullName;
-    var contactItems = new[] { Model.Email, Model.PhoneNumber, Model.Location, Model.LinkedInUrl }
+    var contactItems = new[] { Model.Email, Model.PhoneNumber, Model.Location, Model.LinkedInUrl, Model.PortfolioUrl }
         .Where(value => !string.IsNullOrWhiteSpace(value));
 }
 
@@ -66,9 +66,10 @@
                         <h3>@project.Title</h3>
                         <p>@project.RoleName | @project.TechStack</p>
                         <p>@project.Description</p>
-                        @if (!string.IsNullOrWhiteSpace(project.GitHubUrl))
+                        @if (!string.IsNullOrWhiteSpace(project.GitHubUrl)
+                            || !string.IsNullOrWhiteSpace(project.LiveDemoUrl))
                         {
-                            <p>@project.GitHubUrl</p>
+                            <p>@string.Join(" | ", new[] { project.GitHubUrl, project.LiveDemoUrl }.Where(value => !string.IsNullOrWhiteSpace(value)))</p>
                         }
                     </li>
                 }

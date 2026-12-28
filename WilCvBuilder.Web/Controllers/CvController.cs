@@ -53,6 +53,9 @@ public class CvController : Controller
             Summary = user.Summary,
             Location = user.Location,
             LinkedInUrl = user.LinkedInUrl,
+            PortfolioUrl = user.IsPublic && !string.IsNullOrWhiteSpace(user.Slug)
+                ? Url.Action("Index", "Portfolio", new { slug = user.Slug }, Request.Scheme)
+                : null,
             GraduationYear = user.GraduationYear,
             Institution = user.Institution,
             Qualification = user.Qualification,
