@@ -6,6 +6,7 @@ public class RegisterViewModel
 {
     [Required]
     [MaxLength(100, ErrorMessage = "Exceeds 100 characters")]
+    [Display(Name = "Full Name")]
     public string FullName { get; set; } = string.Empty;
 
     [Required]
@@ -15,6 +16,7 @@ public class RegisterViewModel
 
     [Required]
     [MaxLength(50)]
+    [Display(Name = "Target Role")]
     public string TargetRole { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Password is required.")]
