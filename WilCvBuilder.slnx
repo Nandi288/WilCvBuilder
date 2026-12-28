@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="WilCvBuilder.Tests/WilCvBuilder.Tests.csproj" />
+  <Project Path="WilCvBuilder.Web/WilCvBuilder.Web.csproj" />
+</Solution>
