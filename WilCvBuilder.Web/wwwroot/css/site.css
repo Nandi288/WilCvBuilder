@@ -42,7 +42,10 @@ h1, h2, .navbar-brand { font-family: var(--font-heading); }
 
 body {
   color: var(--text);
-  background: url("../images/bg-botanical.webp") center top / cover no-repeat, var(--page-bg);
+ background:
+  linear-gradient(rgba(250, 248, 245, 0.85), rgba(250, 248, 245, 0.85)),
+  url("../images/bg-botanical.webp") center top / cover no-repeat,
+  var(--page-bg);
   font-family: system-ui, "Segoe UI", Roboto, sans-serif;
   min-height: 100vh;
 }
