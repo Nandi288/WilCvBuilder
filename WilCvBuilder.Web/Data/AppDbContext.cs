@@ -17,6 +17,11 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
         builder.Entity<ApplicationUser>()
             .HasIndex(u => u.Slug)
             .IsUnique();
+
+        builder.Entity<Project>()
+         .HasIndex(p => new { p.UserId, p.GitHubUrl })
+        .IsUnique()
+        .HasFilter("[GitHubUrl] IS NOT NULL");
     }
 
 

@@ -313,7 +313,9 @@ namespace WilCvBuilder.Web.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("UserId", "GitHubUrl")
+                        .IsUnique()
+                        .HasFilter("[GitHubUrl] IS NOT NULL");
 
                     b.ToTable("Projects");
                 });
