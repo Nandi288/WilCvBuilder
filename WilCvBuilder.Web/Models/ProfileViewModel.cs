@@ -23,6 +23,7 @@ public class ProfileViewModel
 
     [Url]
     [MaxLength(200)]
+    [Display(Name = "LinkedIn URL")]
     [RegularExpression(@"^https://www\.linkedin\.com/.*$", ErrorMessage = "Enter a LinkedIn URL starting with https://www.linkedin.com/.")]
     public string? LinkedInUrl { get; set; }
 
@@ -34,6 +35,7 @@ public class ProfileViewModel
 
     [Required]
     [MaxLength(50)]
+    [Display(Name = "Target role")]
     public string TargetRole { get; set; } = string.Empty;
 
     [Phone]

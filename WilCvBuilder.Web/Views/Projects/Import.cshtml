@@ -4,6 +4,7 @@
     ViewData["Title"] = "Find GitHub repositories";
 }
 
+<div class="form-card">
 <h1>Find GitHub repositories</h1>
 
 <form asp-action="Import" method="post">
@@ -17,6 +18,7 @@
 
     <button type="submit" class="btn btn-primary">Find repositories</button>
 </form>
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

@@ -39,6 +39,7 @@ public class ProjectsApiController : ControllerBase
                 p.Title,
                 p.TechStack,
                 p.RoleName,
+                p.Description,
                 p.GitHubUrl,
                 p.LiveDemoUrl
             ))

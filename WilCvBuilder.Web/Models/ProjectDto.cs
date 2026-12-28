@@ -5,5 +5,6 @@ public record ProjectDto(
     string Title,
     string TechStack,
     string RoleName,
+    string Description,
     string? GitHubUrl,
     string? LiveDemoUrl);

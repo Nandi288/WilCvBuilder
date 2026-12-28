@@ -4,8 +4,9 @@
     var statusMessage = TempData["StatusMessage"];
 }
 
-
-<form asp-action="Edit" method="post">
+<div class="form-card">
+    <h1>Edit profile</h1>
+    <form asp-action="Edit" method="post">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
     <div class="form-group">
         <label asp-for="FullName"></label>
@@ -72,6 +73,7 @@
         </div>
         <button type="submit" class="btn btn-primary">Save changes</button>
     </form>
+</div>
 
     @section Scripts {
         <partial name="_ValidationScriptsPartial" />
