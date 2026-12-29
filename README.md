@@ -12,6 +12,28 @@ I’m building this web app to help ICT diploma graduates turn their school proj
 - Get projects from `GET /api/projects`. Login is required; logged-out requests return 401.
 - Use the React project filter widget at `/Projects/Widget`.
 
+## Screenshots
+
+![Landing page](docs/landing-page.webp)
+
+The landing page introduces WilCvBuilder and its main actions.
+
+![Projects page](docs/projects-page.webp)
+
+The projects page lists the projects for the logged-in user.
+
+![Project filter](docs/project-filter.webp)
+
+The project filter helps users find projects quickly.
+
+![CV page](docs/cv-page.webp)
+
+The CV page shows an ATS-friendly, one-column CV that can be printed to PDF.
+
+![Public portfolio page](docs/slug-page.webp)
+
+The public portfolio page shares a graduate's profile and projects at a private-by-default portfolio URL.
+
 ## Tech stack
 ASP.NET Core MVC (.NET 8), EF Core 8, SQL Server LocalDB, ASP.NET Core Identity, GitHub REST API, React with Vite, and Bootstrap.
 
@@ -40,9 +62,6 @@ dotnet run
 ```
 
 Then open http://localhost:5154.
-
-## Screenshots
-Screenshots coming soon, see the docs folder.
 
 ## Roadmap
 Planned for later, not built yet:
