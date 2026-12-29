@@ -16,6 +16,16 @@ public class CvViewModel
     public string? Qualification { get; set; }
     public List<string> SkillList { get; set; } = new();
     public List<CvProjectItem> Projects { get; set; } = new();
+    public List<CvEntryItem> Experience { get; set; } = new();
+    public List<CvEntryItem> Certifications { get; set; } = new();
+}
+
+public class CvEntryItem
+{
+    public string Title { get; set; } = string.Empty;
+    public string Organisation { get; set; } = string.Empty;
+    public string Dates { get; set; } = string.Empty;
+    public string? Description { get; set; }
 }
 
 public class CvProjectItem

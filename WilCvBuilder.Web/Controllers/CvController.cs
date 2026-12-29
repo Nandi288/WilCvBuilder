@@ -46,6 +46,12 @@ public class CvController : Controller
             })
             .ToListAsync();
 
+        var entries = await _context.CvEntries
+            .AsNoTracking()
+            .Where(entry => entry.UserId == user.Id)
+            .OrderByDescending(entry => entry.StartDate)
+            .ToListAsync();
+
         var model = new CvViewModel
         {
             FullName = user.FullName ?? string.Empty,
@@ -62,7 +68,27 @@ public class CvController : Controller
             Institution = user.Institution,
             Qualification = user.Qualification,
             SkillList = SkillParser.Parse(user.Skills),
-            Projects = projects
+            Projects = projects,
+            Experience = entries
+                .Where(entry => entry.Kind == CvEntryKind.Experience)
+                .Select(entry => new CvEntryItem
+                {
+                    Title = entry.Title,
+                    Organisation = entry.Organisation,
+                    Dates = CvDateFormatter.Range(entry.StartDate, entry.EndDate),
+                    Description = entry.Description
+                })
+                .ToList(),
+            Certifications = entries
+                .Where(entry => entry.Kind == CvEntryKind.Certification)
+                .Select(entry => new CvEntryItem
+                {
+                    Title = entry.Title,
+                    Organisation = entry.Organisation,
+                    Dates = entry.StartDate.ToString("MMM yyyy", System.Globalization.CultureInfo.InvariantCulture),
+                    Description = entry.Description
+                })
+                .ToList()
         };
 
         if (!string.IsNullOrEmpty(model.PortfolioUrl))

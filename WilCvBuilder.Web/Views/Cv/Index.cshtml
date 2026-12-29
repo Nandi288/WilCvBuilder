@@ -42,6 +42,23 @@
         </section>
     }
 
+    @if (Model.Experience.Any())
+    {
+        <section>
+            <h2>Work Experience</h2>
+            <ul>
+                @foreach (var entry in Model.Experience)
+                {
+                    <li>
+                        <h3>@entry.Title</h3>
+                        <p>@entry.Organisation | @entry.Dates</p>
+                        <p>@entry.Description</p>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+
     @if (Model.SkillList.Any())
     {
         <section>
@@ -71,6 +88,23 @@
                         {
                             <p>@string.Join(" | ", new[] { project.GitHubUrl, project.LiveDemoUrl }.Where(value => !string.IsNullOrWhiteSpace(value)))</p>
                         }
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+
+    @if (Model.Certifications.Any())
+    {
+        <section>
+            <h2>Certifications</h2>
+            <ul>
+                @foreach (var certification in Model.Certifications)
+                {
+                    <li>
+                        <h3>@certification.Title</h3>
+                        <p>@certification.Organisation | @certification.Dates</p>
+                        <p>@certification.Description</p>
                     </li>
                 }
             </ul>
