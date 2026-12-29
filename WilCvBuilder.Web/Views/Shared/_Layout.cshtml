@@ -46,6 +46,10 @@
                                    asp-action="Index">Projects</a>
                             </li>
                             <li class="nav-item">
+                                <a class="nav-link text-dark @(currentController == "CvEntries" ? "active" : "")"
+                                   asp-area="" asp-controller="CvEntries" asp-action="Index">Experience</a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link text-dark @(currentController == "Projects" && currentAction == "Widget" ? "active" : "")"
                                    asp-area="" asp-controller="Projects" asp-action="Widget">Project Filter</a>
                             </li>

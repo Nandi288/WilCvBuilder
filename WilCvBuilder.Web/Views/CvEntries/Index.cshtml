@@ -1,0 +1,56 @@
+@model IEnumerable<IGrouping<WilCvBuilder.Web.Models.CvEntryKind, WilCvBuilder.Web.Models.CvEntry>>
+
+@{
+    ViewData["Title"] = "Experience";
+}
+
+<div class="projects-header">
+    <h1>Experience &amp; Certifications</h1>
+    <div class="projects-header-actions">
+        <a asp-action="Create" class="btn btn-primary">New entry</a>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">You haven't added any experience or certifications yet.</p>
+}
+else
+{
+    @foreach (var group in Model.Where(group => group.Any()))
+    {
+        <h2 class="entry-group-title">@(group.Key == WilCvBuilder.Web.Models.CvEntryKind.Experience ? "Work and hackathons" : "Certifications")</h2>
+        <div class="projects-grid">
+            @foreach (var entry in group)
+            {
+                <article class="project-card">
+                    <div class="project-card-actions">
+                        <a asp-action="Edit" asp-route-id="@entry.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <form method="post" asp-action="Delete" asp-route-id="@entry.Id" class="d-inline"
+                              data-confirm="Delete this entry?">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </div>
+                    <h2>@entry.Title</h2>
+                    <p class="project-meta">
+                        @entry.Organisation
+                        <span aria-hidden="true">•</span>
+                        @entry.StartDate.ToString("MMM yyyy")
+                        @if (entry.EndDate.HasValue)
+                        {
+                            <text> - @entry.EndDate.Value.ToString("MMM yyyy")</text>
+                        }
+                        else if (entry.Kind == WilCvBuilder.Web.Models.CvEntryKind.Experience)
+                        {
+                            <text> - Present</text>
+                        }
+                    </p>
+                    @if (!string.IsNullOrWhiteSpace(entry.Description))
+                    {
+                        <p class="project-description">@entry.Description</p>
+                    }
+                </article>
+            }
+        </div>
+    }
+}

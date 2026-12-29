@@ -199,6 +199,12 @@ body {
   margin: 0;
 }
 
+.entry-group-title {
+  margin: 1.25rem 0 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+}
+
 .projects-header-actions {
   display: flex;
   flex-wrap: wrap;
