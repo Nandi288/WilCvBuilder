@@ -69,3 +69,8 @@ Planned for later, not built yet:
 - Multiple CV templates
 - AI bullet-point polisher
 - QR code on the CV
+
+## Copyright
+
+© 2026 Nandi. All rights reserved.
+This project is published for portfolio review. You may view it, but you may not copy, modify, redistribute or use it commercially without written permission.
