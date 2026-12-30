@@ -6,9 +6,12 @@ I’m building this web app to help ICT diploma graduates turn their school proj
 - Register, log in, and log out with ASP.NET Core Identity. Accounts lock after 5 failed login attempts.
 - Manage your name, institution, qualification, target role, and phone number.
 - Create, view, update, and delete projects. Each user only sees their own projects.
-- Import projects from public GitHub repositories by username.
+- Manage work experience, hackathon, and certification entries. Each user's entries are private to that user.
+- Import projects from public GitHub repositories by username, with GitHub API failure logging and a unique per-user repository index to prevent duplicate imports.
 - Share a public portfolio at `/p/{slug}`. Portfolios are private by default, supporting POPIA.
-- View an ATS-friendly, one-column CV at `/cv` and print it to PDF from the browser.
+- View an ATS-friendly, one-column CV at `/cv` with Work Experience, Certifications, a QR code linking to a public portfolio when available, and a printable layout.
+- Format same-month date ranges with day-level detail, such as `2-5 Oct 2026`.
+- Run xUnit unit tests for skill parsing, slug validation, and date formatting.
 - Get projects from `GET /api/projects`. Login is required; logged-out requests return 401.
 - Use the React project filter widget at `/Projects/Widget`.
 
