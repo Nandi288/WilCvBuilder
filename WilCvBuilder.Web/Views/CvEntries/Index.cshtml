@@ -1,3 +1,4 @@
+@using WilCvBuilder.Web.Services
 @model IEnumerable<IGrouping<WilCvBuilder.Web.Models.CvEntryKind, WilCvBuilder.Web.Models.CvEntry>>
 
 @{
@@ -35,15 +36,9 @@ else
                     <p class="project-meta">
                         @entry.Organisation
                         <span aria-hidden="true">•</span>
-                        @entry.StartDate.ToString("MMM yyyy")
-                        @if (entry.EndDate.HasValue)
-                        {
-                            <text> - @entry.EndDate.Value.ToString("MMM yyyy")</text>
-                        }
-                        else if (entry.Kind == WilCvBuilder.Web.Models.CvEntryKind.Experience)
-                        {
-                            <text> - Present</text>
-                        }
+                        @(entry.Kind == WilCvBuilder.Web.Models.CvEntryKind.Certification
+                            ? entry.StartDate.ToString("MMM yyyy")
+                            : CvDateFormatter.Range(entry.StartDate, entry.EndDate))
                     </p>
                     @if (!string.IsNullOrWhiteSpace(entry.Description))
                     {

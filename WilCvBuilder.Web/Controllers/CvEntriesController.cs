@@ -46,7 +46,12 @@ public class CvEntriesController : Controller
     [HttpGet]
     public IActionResult Create()
     {
-        return View(new CvEntryViewModel());
+        var model = new CvEntryViewModel
+        {
+            StartDate = DateTime.Today
+        };
+
+        return View(model);
     }
 
     [HttpPost]
